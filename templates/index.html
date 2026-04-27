@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Paradoxo Caótico</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo" onclick="goHome()">
+    <img src="/static/img/logo.png" alt="Paradoxo Caótico">
+  </div>
+  <div class="nav-tabs" id="nav-tabs" style="display:none;">
+    <button class="ntab" data-page="sessions" onclick="showPage('sessions')">Sessões</button>
+    <button class="ntab" data-page="chars" onclick="showPage('chars')">Personagens</button>
+    <button class="ntab" data-page="lore" onclick="showPage('lore')">Lore</button>
+    <button class="ntab" data-page="dice" onclick="showPage('dice')">Dados</button>
+    <button class="ntab" data-page="notes" onclick="showPage('notes')">Anotações</button>
+    <div class="ntab-drop">
+      <button class="ntab" onclick="event.stopPropagation();toggleDrop()">Outros ▾</button>
+      <div class="ntab-drop-menu">
+        <a class="ntab-drop-item" onclick="showPage('guide')">
+          <span class="ntab-drop-icon">📖</span>
+          <div class="ntab-drop-info">
+            <div class="ntab-drop-title">Guia</div>
+            <div class="ntab-drop-desc">Manual completo do RPG e sistema</div>
+          </div>
+        </a>
+        <a class="ntab-drop-item" onclick="showPage('capas')">
+          <span class="ntab-drop-icon">🎬</span>
+          <div class="ntab-drop-info">
+            <div class="ntab-drop-title">Capas de Episódio</div>
+            <div class="ntab-drop-desc">Galeria visual das sessões</div>
+          </div>
+        </a>
+        <a class="ntab-drop-item" onclick="showPage('gallery')">
+          <span class="ntab-drop-icon">🎨</span>
+          <div class="ntab-drop-info">
+            <div class="ntab-drop-title">Galeria de Arte</div>
+            <div class="ntab-drop-desc">Fan-arts, cenas e referências</div>
+          </div>
+        </a>
+        <a class="ntab-drop-item" onclick="showPage('achievements')">
+          <span class="ntab-drop-icon">🏆</span>
+          <div class="ntab-drop-info">
+            <div class="ntab-drop-title">Conquistas</div>
+            <div class="ntab-drop-desc">Sua jornada no Nexo</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <button class="ntab ntab-master master-only-tab" data-page="stats" onclick="showPage('stats')" style="display:none;">♔ Estatísticas</button>
+    <button class="ntab ntab-master master-only-tab" data-page="logs" onclick="showPage('logs')" style="display:none;">♔ Logs</button>
+  </div>
+  <div class="nav-user" id="nav-user" style="display:none;">
+    <!-- Theme picker -->
+    <div class="theme-picker" id="theme-picker">
+      <button class="theme-trigger" title="Tema" onclick="event.stopPropagation();toggleThemePicker()">◉</button>
+      <div class="theme-menu">
+        <div class="theme-menu-title">Escolha seu Tema</div>
+        <div class="theme-grid" id="theme-grid"></div>
+      </div>
+    </div>
+    <!-- Notification bell -->
+    <div class="notif-wrap" id="notif-wrap">
+      <button class="notif-bell" onclick="event.stopPropagation();toggleNotifPanel()" title="Notificações">🔔
+        <span class="notif-count" id="notif-count">0</span>
+      </button>
+      <div class="notif-panel">
+        <div class="notif-head">
+          <span>Notificações</span>
+          <button class="notif-clear" onclick="clearNotifications()">Limpar</button>
+        </div>
+        <div id="notif-list"></div>
+      </div>
+    </div>
+    <div class="nav-dot"></div>
+    <span id="nav-uname"></span>
+    <span class="master-crown" id="nav-crown" style="display:none;">♔</span>
+    <button class="btn btn-dim btn-sm" onclick="doLogout()" style="margin-left:.4rem;">Sair</button>
+  </div>
+</nav>
+
+<!-- Glitch tear overlay (for soul switch) -->
+<div class="glitch-tear" id="glitch-tear"></div>
+<!-- Crit / Fumble visual overlays -->
+<div class="fx-crit-overlay" id="fx-crit-overlay"></div>
+<div class="fx-fumble-overlay" id="fx-fumble-overlay"></div>
+
+<!-- Achievement toast -->
+<div class="ach-toast" id="ach-toast">
+  <div class="ach-toast-icon" id="ach-toast-icon">🏆</div>
+  <div class="ach-toast-info">
+    <div class="ach-toast-label">Conquista Desbloqueada</div>
+    <div class="ach-toast-title" id="ach-toast-title"></div>
+    <div class="ach-toast-desc" id="ach-toast-desc"></div>
+  </div>
+</div>
+
+<div class="master-badge" id="master-badge">♔ Modo Mestre</div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-logo-wrap">
+      <img src="/static/img/logo.png" class="hero-logo" alt="Paradoxo Caótico">
+    </div>
+    <div class="hero-div"></div>
+    <div class="hero-sub">Sistema de RPG · Ordem A.R.K.A · Nex Anomalia</div>
+    <div class="hero-actions">
+      <button class="enter-btn" onclick="openAuth()">⚔ Entrar no Nexo</button>
+      <a href="https://discord.gg/GFAm6VTMC" target="_blank" rel="noopener" class="discord-link">
+        <svg class="discord-icon" viewBox="0 0 71 55" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M60.1 4.9A58.5 58.5 0 0 0 45.6 0c-.6 1.1-1.4 2.6-1.9 3.8a54.1 54.1 0 0 0-16.2 0C27 2.6 26.2 1.1 25.6 0a58.4 58.4 0 0 0-14.6 4.9C1.6 19 .1 32.7.9 46.3A59.4 59.4 0 0 0 18.7 55c1.4-1.9 2.7-3.9 3.8-6a37.6 37.6 0 0 1-6-2.9c.5-.4 1-.8 1.5-1.2 11.5 5.4 24 5.4 35.4 0 .5.4 1 .8 1.5 1.2-1.9 1.1-3.9 2.1-6 2.9 1.1 2.1 2.4 4.2 3.8 6a59 59 0 0 0 17.7-8.7c1-15.8-1.7-29.4-7.3-41.4ZM23.7 38c-3.5 0-6.4-3.2-6.4-7.2 0-3.9 2.8-7.2 6.4-7.2 3.6 0 6.5 3.3 6.4 7.2 0 4-2.8 7.2-6.4 7.2Zm23.6 0c-3.5 0-6.4-3.2-6.4-7.2 0-3.9 2.8-7.2 6.4-7.2 3.6 0 6.5 3.3 6.4 7.2 0 4-2.8 7.2-6.4 7.2Z"/></svg>
+        <span>Discord</span>
+      </a>
+      <a href="https://paradoxo-caotico.fandom.com/pt-br/wiki/Paradoxo_Ca%C3%B3tico_Wiki" target="_blank" rel="noopener" class="wiki-link">
+        <span class="wiki-icon">📚</span>
+        <span>Wiki Paradoxo Caótico</span>
+      </a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <div class="scroll-txt">Scroll</div>
+    </div>
+  </div>
+</div>
+
+<!-- SESSIONS PAGE -->
+<div class="page" id="page-sessions">
+  <div class="sec-wrap">
+    <div class="sec-title">Sessões</div>
+    <div class="sec-sub">Agenda de Missões · Controlado pelo Mestre</div>
+    <div class="panel">
+      <div class="panel-label">Cronograma</div>
+      <div id="sess-list"></div>
+      <div id="sess-master-ctrl" style="display:none;margin-top:1.2rem;">
+        <button class="btn btn-gold" onclick="toggleSessForm()">+ Nova Sessão</button>
+      </div>
+      <div id="sess-form" style="display:none;margin-top:1.5rem;border:1px dashed var(--border);padding:1.2rem;">
+        <div class="form-row">
+          <div class="if"><label>Título</label><input id="sf-title" placeholder="Nome da sessão..."></div>
+          <div class="if"><label>Data</label><input id="sf-date" type="date"></div>
+          <div class="if"><label>Horário</label><input id="sf-time" type="time"></div>
+          <div class="if"><label>Local</label><input id="sf-local" placeholder="Discord, presencial..."></div>
+          <div class="if form-full"><label>Notas</label><textarea id="sf-desc" placeholder="Descrição..."></textarea></div>
+        </div>
+        <div class="btns-row" style="margin-top:.8rem;">
+          <button class="btn btn-blood" onclick="addSession()">Confirmar</button>
+          <button class="btn btn-dim" onclick="toggleSessForm()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHARACTERS PAGE -->
+<div class="page" id="page-chars">
+  <div class="sec-wrap">
+    <div class="sec-title">Personagens</div>
+    <div class="sec-sub">Agentes do Nexo · Fichas de Personagem</div>
+    <div class="chars-grid" id="chars-grid"></div>
+
+    <!-- ═══ CEMITÉRIO ═══ -->
+    <div id="cemetery-wrap" style="display:none;">
+      <div class="cemetery-divider">
+        <div class="cem-line"></div>
+        <div class="cem-mark">
+          <span class="cem-cross">✟</span>
+          <span class="cem-title">CEMITÉRIO DOS CAÍDOS</span>
+          <span class="cem-cross">✟</span>
+        </div>
+        <div class="cem-sub">Aqui jazem aqueles que tombaram em serviço da Ordem</div>
+        <div class="cem-line"></div>
+      </div>
+      <div class="cemetery-fog"></div>
+      <div class="cemetery-grid" id="cemetery-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LORE PAGE -->
+<div class="page" id="page-lore">
+  <div class="sec-wrap">
+    <div class="sec-title">Lore</div>
+    <div class="sec-sub">Crônicas do Nexo · Escritas pelo Mestre</div>
+    <div id="lore-master-ctrl" style="display:none;text-align:center;margin-bottom:1.5rem;">
+      <button class="btn btn-gold" id="lore-edit-btn" onclick="toggleLoreEdit()">✎ Editar Lore</button>
+    </div>
+    <div class="lore-wrap">
+      <div class="lore-deco"></div>
+      <div class="lore-display" id="lore-display"></div>
+      <textarea class="lore-edit-area" id="lore-area"></textarea>
+      <div id="lore-save-row" style="display:none;text-align:right;margin-top:.8rem;">
+        <button class="btn btn-blood" onclick="saveLore()">Salvar</button>
+        <button class="btn btn-dim" onclick="cancelLoreEdit()" style="margin-left:.5rem;">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DICE PAGE -->
+<div class="page" id="page-dice">
+  <div class="sec-wrap">
+    <div class="sec-title">Rolagem de Dados</div>
+    <div class="sec-sub">Sistema Global · 3D em Tempo Real</div>
+    <div class="dice-layout">
+      <div>
+        <div id="dice-canvas-wrap">
+          <canvas id="dice-canvas"></canvas>
+          <div class="dice-result-overlay">
+            <div class="dice-main-result normal" id="d-main">?</div>
+            <div class="dice-detail-txt" id="d-detail">— escolha um dado —</div>
+          </div>
+        </div>
+        <div class="rolls-display" id="rolls-display"></div>
+      </div>
+      <div class="dice-panel">
+        <div>
+          <div class="section-label"><span>Tipo de Dado</span></div>
+          <div class="dice-types">
+            <button class="dtype active" data-s="4" onclick="pickDice(4,this)">D4</button>
+            <button class="dtype" data-s="6" onclick="pickDice(6,this)">D6</button>
+            <button class="dtype" data-s="8" onclick="pickDice(8,this)">D8</button>
+            <button class="dtype" data-s="10" onclick="pickDice(10,this)">D10</button>
+            <button class="dtype" data-s="12" onclick="pickDice(12,this)">D12</button>
+            <button class="dtype" data-s="20" onclick="pickDice(20,this)">D20</button>
+            <button class="dtype" data-s="100" onclick="pickDice(100,this)">D100</button>
+          </div>
+        </div>
+        <div class="dice-ctrl-row">
+          <div class="if"><label>Quantidade</label><input type="number" id="d-count" value="1" min="1" max="20"></div>
+          <div class="if"><label>Modificador</label><input type="number" id="d-mod" value="0" min="-99" max="99"></div>
+        </div>
+        <div class="if"><label>Etiqueta (opcional)</label><input type="text" id="d-label" placeholder="Ex: Pontaria, Reflexo, Dano..."></div>
+        <button class="roll-btn" onclick="rollDice()">⚀ Rolar Dado</button>
+        <div>
+          <div class="section-label" style="font-size:.5rem;margin:.5rem 0;"><span>Atalhos rápidos</span></div>
+          <div class="dice-presets">
+            <button class="preset-btn" onclick="applyPreset(20,1,0,'Teste')">D20 Teste</button>
+            <button class="preset-btn" onclick="applyPreset(20,2,0,'Vantagem')">D20 Vantagem</button>
+            <button class="preset-btn" onclick="applyPreset(6,4,0,'Dano')">4D6 Dano</button>
+            <button class="preset-btn" onclick="applyPreset(10,16,0,'Pistola')">16D10 Pistola</button>
+            <button class="preset-btn" onclick="applyPreset(100,1,0,'%')">D100</button>
+            <button class="preset-btn" onclick="applyPreset(4,4,0,'Físico')">4D4 Físico</button>
+          </div>
+        </div>
+        <div class="dice-log-wrap">
+          <div class="log-head">
+            <span>Registro Global</span>
+            <button id="clear-log-btn" onclick="clearLog()" style="display:none;background:none;border:none;color:var(--dim);cursor:pointer;font-family:'Cinzel',serif;font-size:.5rem;letter-spacing:.2em;">Limpar</button>
+          </div>
+          <div id="dice-log-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTES PAGE -->
+<div class="page" id="page-notes">
+  <div class="sec-wrap">
+    <div class="sec-title">Mural de Anotações</div>
+    <div class="sec-sub">Espaço Livre · Mensagens e Imagens dos Jogadores</div>
+    <div class="notes-input-wrap">
+      <textarea id="note-text" placeholder="Escreva uma anotação, dica, ideia ou observação para a equipe..."></textarea>
+      <input type="file" id="note-img-input" accept="image/*" style="display:none;" onchange="noteImagePreview(event)">
+      <img id="notes-img-preview" class="notes-img-preview" style="display:none;">
+      <div class="notes-input-controls">
+        <button class="btn btn-dim btn-sm" onclick="pickNoteImage()">📷 Anexar Imagem</button>
+        <button class="btn btn-blood btn-sm" onclick="postNote()">Postar Anotação</button>
+      </div>
+    </div>
+    <div class="notes-grid" id="notes-grid"></div>
+  </div>
+</div>
+
+<!-- CAPAS PAGE -->
+<div class="page" id="page-capas">
+  <div class="sec-wrap">
+    <div class="sec-title">Capas de Episódio</div>
+    <div class="sec-sub">Galeria das Sessões · Imagens enviadas pelo Mestre</div>
+    <div class="capas-grid" id="capas-grid"></div>
+  </div>
+</div>
+
+<!-- GUIDE PAGE -->
+<div class="page" id="page-guide">
+  <div class="sec-wrap">
+    <div class="sec-title">Guia do RPG</div>
+    <div class="sec-sub">Manual Completo · Tudo que você precisa saber</div>
+    <div class="guide-hero">
+      <div class="guide-icon">📖</div>
+      <div class="guide-text">
+        <p>O <strong style="color:var(--gold)">Paradoxo Caótico</strong> é um sistema de RPG ambientado em um mundo onde a Membrana entre o plano material e o paranormal está enfraquecendo. A Ordem A.R.K.A é o último bastião contra a invasão de criaturas anômalas, e os agentes — você — são responsáveis por proteger a humanidade.</p>
+        <p>O documento abaixo contém <em>todas as informações essenciais</em> que jogadores precisam saber antes de iniciar uma sessão: regras de combate, sistema Nex, atributos, perícias, classes, vínculos paranormais, transcendências, criação de personagem e muito mais.</p>
+        <p style="color:var(--blood2);font-style:italic;">⚠ Recomenda-se a leitura completa do guia antes da primeira sessão.</p>
+      </div>
+      <div class="guide-cta">
+        <a href="https://docs.google.com/document/d/15tlxdM1cEwccnZOeFP42dU2IrCpDVQx8/edit?tab=t.0" target="_blank" rel="noopener" class="guide-btn">
+          📄 Abrir Guia Completo
+        </a>
+      </div>
+    </div>
+    <div class="guide-features">
+      <div class="guide-feat">
+        <div class="guide-feat-icon">⚔</div>
+        <div class="guide-feat-title">Sistema de Combate</div>
+        <div class="guide-feat-desc">Regras de iniciativa, ataques, defesas, dano e críticos.</div>
+      </div>
+      <div class="guide-feat">
+        <div class="guide-feat-icon">🎯</div>
+        <div class="guide-feat-title">Atributos & Perícias</div>
+        <div class="guide-feat-desc">Como funcionam os 6 atributos e suas perícias derivadas.</div>
+      </div>
+      <div class="guide-feat">
+        <div class="guide-feat-icon">🌙</div>
+        <div class="guide-feat-title">Vínculos Paranormais</div>
+        <div class="guide-feat-desc">Conexão com forças primordiais e seus efeitos.</div>
+      </div>
+      <div class="guide-feat">
+        <div class="guide-feat-icon">⚡</div>
+        <div class="guide-feat-title">Nex & Transcendência</div>
+        <div class="guide-feat-desc">Progressão de poder e habilidades anômalas.</div>
+      </div>
+      <div class="guide-feat">
+        <div class="guide-feat-icon">📋</div>
+        <div class="guide-feat-title">Criação de Personagem</div>
+        <div class="guide-feat-desc">Passo a passo para criar seu agente da A.R.K.A.</div>
+      </div>
+      <div class="guide-feat">
+        <div class="guide-feat-icon">🎲</div>
+        <div class="guide-feat-title">Mecânicas Especiais</div>
+        <div class="guide-feat-desc">Sanidade, PR (resistência paranormal), efeitos status.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY PAGE -->
+<div class="page" id="page-gallery">
+  <div class="sec-wrap">
+    <div class="sec-title">Galeria de Arte</div>
+    <div class="sec-sub">Fan-arts · Cenas Memoráveis · Referências</div>
+    <div class="gal-toolbar">
+      <div class="gal-filters" id="gal-filters">
+        <button class="gal-filter-btn active" onclick="filterGallery('')">Todas</button>
+      </div>
+      <button class="btn btn-gold btn-sm" onclick="toggleGalForm()" id="gal-add-btn" style="display:none;">+ Adicionar Arte</button>
+    </div>
+    <div class="gal-add-form" id="gal-form">
+      <div class="form-row">
+        <div class="if"><label>Título</label><input id="gal-title" placeholder="Nome da arte..."></div>
+        <div class="if"><label>Personagem</label>
+          <select id="gal-char"><option value="">— Geral —</option></select>
+        </div>
+        <div class="if form-full"><label>Descrição</label><input id="gal-desc" placeholder="Cena, contexto, comentário..."></div>
+        <div class="if form-full"><label>Imagem</label>
+          <input type="file" id="gal-img" accept="image/*">
+        </div>
+      </div>
+      <div class="btns-row" style="margin-top:.8rem;">
+        <button class="btn btn-blood" onclick="postGallery()">Publicar</button>
+        <button class="btn btn-dim" onclick="toggleGalForm()">Cancelar</button>
+      </div>
+    </div>
+    <div class="gal-grid" id="gal-grid"></div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS PAGE -->
+<div class="page" id="page-achievements">
+  <div class="sec-wrap">
+    <div class="sec-title">Conquistas</div>
+    <div class="sec-sub">Sua Jornada como Agente da Ordem</div>
+    <div class="ach-progress-summary"><span class="num" id="ach-unlocked-count">0</span> / <span id="ach-total-count">0</span> conquistas desbloqueadas</div>
+    <div class="ach-grid" id="ach-grid"></div>
+  </div>
+</div>
+
+<!-- STATS PAGE (master only) -->
+<div class="page" id="page-stats">
+  <div class="sec-wrap">
+    <div class="sec-title">♔ Estatísticas da Campanha</div>
+    <div class="sec-sub">Painel do Mestre · Visão Geral</div>
+    <div class="stats-grid" id="stats-grid"></div>
+    <div class="section-label" style="margin-top:1.5rem;"><span>Top Jogadores · Dados Rolados</span></div>
+    <div class="top-players-list" id="top-players"></div>
+    <div style="margin-top:1.5rem;text-align:center;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-blood btn-sm" onclick="addCreature(1)">+ Criatura derrotada</button>
+      <button class="btn btn-dim btn-sm" onclick="addCreature(-1)">− Criatura</button>
+      <button class="btn btn-gold btn-sm" onclick="loadStats()">↻ Atualizar</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGS PAGE (master only) -->
+<div class="page" id="page-logs">
+  <div class="sec-wrap">
+    <div class="sec-title">♔ Logs do Mestre</div>
+    <div class="sec-sub">Painel de Atualização · Todas as Ações dos Jogadores</div>
+    <div class="logs-layout">
+      <div style="text-align:right;margin-bottom:.5rem;">
+        <button class="btn btn-dim btn-sm" onclick="loadLogs()">↻ Atualizar</button>
+        <button class="btn btn-blood btn-sm" onclick="clearLogs()">Limpar Logs</button>
+      </div>
+      <div class="logs-list" id="logs-list"></div>
+      <p style="color:var(--dim);font-size:.7rem;font-style:italic;text-align:center;margin-top:1rem;">Os logs atualizam automaticamente a cada 5 segundos enquanto esta aba estiver aberta.</p>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="auth-overlay">
+  <div class="auth-box">
+    <div class="auth-corner tl"></div><div class="auth-corner tr"></div>
+    <div class="auth-corner bl"></div><div class="auth-corner br"></div>
+    <img src="/static/img/simbolo.jpeg" class="auth-sym" alt="">
+    <div class="auth-title">Paradoxo Caótico</div>
+    <div class="auth-sub">Identifique-se, Agente</div>
+    <div class="quick-accounts" id="quick-accounts"></div>
+    <div class="divider-txt" id="or-divider">— ou entre como novo —</div>
+    <input class="fi" id="inp-name" placeholder="Seu nome de personagem...">
+    <div class="btns-row">
+      <button class="btn btn-blood" onclick="loginAs('player')">⚔ Jogador</button>
+      <button class="btn btn-gold" onclick="showMasterPass()">♔ Mestre</button>
+    </div>
+    <div id="master-pass-row" style="display:none;margin-top:1rem;">
+      <input class="fi" id="inp-pass" type="password" placeholder="Senha do Mestre...">
+      <button class="btn btn-chaos btn-block" onclick="loginAsMaster()">Confirmar Acesso</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHAR DETAIL MODAL -->
+<div id="char-modal">
+  <div class="cmod">
+    <button class="cmod-close" onclick="closeCharModal()">✕</button>
+    <div class="cmod-head">
+      <div class="cm-ava-wrap" id="cm-ava-wrap"></div>
+      <input type="file" id="photo-input" accept="image/*" style="display:none;" onchange="uploadPhoto(event)">
+      <div style="flex:1;">
+        <div style="font-family:'Cinzel Decorative',serif;font-size:1.2rem;color:var(--gold);" id="cm-name">—</div>
+        <div style="color:var(--blood2);font-style:italic;" id="cm-alias">—</div>
+        <div style="font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:.28em;color:var(--dim);margin-top:.2rem;" id="cm-class">—</div>
+        <!-- Souls (variants) selector — populated dinamicamente -->
+        <div class="souls-bar" id="cm-souls" style="display:none;"></div>
+      </div>
+      <!-- Master tools: variants + death (populated via JS) -->
+      <div class="cm-master-tools" id="cm-master-tools" style="display:none;"></div>
+    </div>
+    <div class="cmod-tabs">
+      <button class="ctab active" onclick="ctab('info')">Info</button>
+      <button class="ctab" onclick="ctab('status')">Status</button>
+      <button class="ctab" onclick="ctab('pericias')">Perícias</button>
+      <button class="ctab" onclick="ctab('habs')">Habilidades</button>
+      <button class="ctab" onclick="ctab('inv')">Inventário</button>
+      <button class="ctab" onclick="ctab('historia')">História</button>
+    </div>
+    <div class="cmod-body">
+      <div class="cpanel active" id="cp-info"></div>
+      <div class="cpanel" id="cp-status"></div>
+      <div class="cpanel" id="cp-pericias"></div>
+      <div class="cpanel" id="cp-habs"></div>
+      <div class="cpanel" id="cp-inv"></div>
+      <div class="cpanel" id="cp-historia"></div>
+      <div class="save-row" id="cm-save" style="display:none;">
+        <button class="btn btn-dim" onclick="closeCharModal()">Fechar</button>
+        <button class="btn btn-blood" onclick="saveChar()">Salvar Ficha</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABILITY MINI-MODAL -->
+<div id="ab-modal">
+  <div class="abm">
+    <button class="abm-close" onclick="closeAbModal()">✕</button>
+    <div class="abm-title" id="abm-title">Habilidade</div>
+    <div class="abm-grid">
+      <div class="if if-full"><label>Nome</label><input id="abm-name" type="text" placeholder="Nome da habilidade..."></div>
+      <div class="if"><label>Tier / Tipo</label>
+        <select id="abm-tier">
+          <option>TIER I</option><option>TIER II</option><option>TIER III</option>
+          <option>TIER IV</option><option>TIER V</option>
+          <option>ULT</option><option>Passiva</option><option>Ritual</option><option>Vínculo</option>
+        </select>
+      </div>
+      <div class="if"><label>Custo (descrição)</label><input id="abm-custo" placeholder="Ex: 6 PE + 3/turno"></div>
+      <div class="if"><label>PE gasto (auto-desconta)</label><input id="abm-pe-cost" type="number" min="0" value="0"></div>
+      <div class="if"><label>SAN gasto</label><input id="abm-san-cost" type="number" min="0" value="0"></div>
+      <div class="if if-full"><label>Descrição Completa</label><textarea id="abm-desc" style="min-height:80px;" placeholder="Efeito, condições, duração..."></textarea></div>
+    </div>
+    <div class="buff-section">
+      <div class="buff-section-title">⚡ Buffs / Debuffs ao Ativar (opcional)</div>
+      <div class="if" style="margin-bottom:.6rem;"><label>Duração em turnos (0 = sem buff)</label><input id="abm-buff-turns" type="number" min="0" value="0" style="background:transparent;border:none;border-bottom:1px solid var(--border);padding:.4rem 0;color:var(--text);outline:none;"></div>
+      <div class="buff-section-title" style="font-size:.5rem;color:var(--dim);">Modificadores de Status (+ ou −)</div>
+      <div class="buff-mods-grid" style="margin-bottom:.6rem;">
+        <div class="buff-mod"><label>Defesa</label><input id="abm-mod-defesa" type="number" value="0"></div>
+        <div class="buff-mod"><label>PR</label><input id="abm-mod-pr" type="number" value="0"></div>
+        <div class="buff-mod"><label>Dano +</label><input id="abm-mod-dano" type="number" value="0"></div>
+      </div>
+      <div class="buff-section-title" style="font-size:.5rem;color:var(--dim);">Modificadores de Atributos</div>
+      <div class="buff-mods-grid">
+        <div class="buff-mod"><label>FOR</label><input id="abm-mod-for" type="number" value="0"></div>
+        <div class="buff-mod"><label>AGI</label><input id="abm-mod-agi" type="number" value="0"></div>
+        <div class="buff-mod"><label>VIG</label><input id="abm-mod-vig" type="number" value="0"></div>
+        <div class="buff-mod"><label>INT</label><input id="abm-mod-int" type="number" value="0"></div>
+        <div class="buff-mod"><label>PRE</label><input id="abm-mod-pre" type="number" value="0"></div>
+        <div class="buff-mod"><label>TEC</label><input id="abm-mod-tec" type="number" value="0"></div>
+      </div>
+      <p style="font-size:.7rem;color:var(--dim);font-style:italic;margin-top:.5rem;">💡 Esses valores ficam registrados na ficha como referência para o combate presencial.</p>
+    </div>
+    <div class="abm-actions">
+      <button class="btn btn-chaos" onclick="saveAbility()">Salvar</button>
+      <button class="btn btn-dim" onclick="closeAbModal()">Cancelar</button>
+      <button class="btn btn-blood" id="abm-del" onclick="deleteAbility()" style="display:none;">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- CREATE CHAR MODAL -->
+<div id="create-char-modal">
+  <div class="ccmod">
+    <button class="cmod-close" onclick="closeCreateChar()">✕</button>
+    <div class="sec-title" style="font-size:1.2rem;margin-bottom:.3rem;">Novo Personagem</div>
+    <div class="sec-sub" style="margin-bottom:1.5rem;">Criar ficha e conceder acesso</div>
+    <div class="form-row">
+      <div class="if"><label>Nome do Personagem *</label><input id="cc-name" placeholder="Nome completo..."></div>
+      <div class="if"><label>Codinome</label><input id="cc-alias" placeholder="???"></div>
+      <div class="if"><label>Classe</label><input id="cc-classe" placeholder="Ex: Especialista"></div>
+      <div class="if"><label>Subclasse</label><input id="cc-sub" placeholder="Ex: Assassino"></div>
+      <div class="if"><label>Nível</label><input id="cc-nivel" type="number" value="1" min="1"></div>
+      <div class="if"><label>Nex %</label><input id="cc-nex" type="number" value="0" min="0" max="100"></div>
+      <div class="if form-full"><label>Jogador (conceder acesso)</label>
+        <select id="cc-player"><option value="">— Nenhum —</option></select>
+      </div>
+      <div class="if form-full"><label>Cor do Personagem</label>
+        <div class="color-pick">
+          <input type="color" id="cc-color" value="#8b0000">
+          <span style="color:var(--dim);font-size:.85rem;">Cor de destaque na ficha</span>
+        </div>
+      </div>
+    </div>
+    <div class="btns-row" style="margin-top:1.5rem;">
+      <button class="btn btn-gold" onclick="createChar()">Criar Personagem</button>
+      <button class="btn btn-dim" onclick="closeCreateChar()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CREATE VARIANT MODAL (mestre cria uma "alma" extra) -->
+<div id="create-variant-modal">
+  <div class="ccmod">
+    <button class="cmod-close" onclick="closeVariantModal()">✕</button>
+    <div class="sec-title" style="font-size:1.2rem;margin-bottom:.3rem;">Nova Alma (Variante)</div>
+    <div class="sec-sub" style="margin-bottom:1.5rem;">Criar uma segunda ficha que coabita o mesmo corpo</div>
+    <div class="form-row">
+      <div class="if"><label>Nome da Alma *</label><input id="cv-name" placeholder="Ex: Eco Sombrio"></div>
+      <div class="if"><label>Codinome</label><input id="cv-alias" placeholder="???"></div>
+      <div class="if form-full"><label>Cor da Alma</label>
+        <div class="color-pick">
+          <input type="color" id="cv-color" value="#5a0060">
+          <span style="color:var(--dim);font-size:.85rem;">Cor que pulsa quando esta alma está ativa</span>
+        </div>
+      </div>
+      <div class="if form-full"><label>Base inicial da ficha</label>
+        <select id="cv-copy">
+          <option value="">— Em branco (atributos padrão) —</option>
+          <option value="main">Copiar da alma principal</option>
+        </select>
+      </div>
+    </div>
+    <div class="btns-row" style="margin-top:1.5rem;">
+      <button class="btn btn-chaos" onclick="createVariant()">⚝ Criar Alma</button>
+      <button class="btn btn-dim" onclick="closeVariantModal()">Cancelar</button>
+    </div>
+    <p style="font-size:.72rem;color:var(--dim);font-style:italic;margin-top:1rem;text-align:center;">
+      A nova alma terá ficha completamente independente. O corpo, foto e jogador permanecem os mesmos.
+    </p>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/static/js/scenes.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1739 @@
+{
+  "users": [
+    {
+      "id": "1263075a-d902-4a89-9ae7-f301331ec0b9",
+      "name": "Gerald R. Becker",
+      "role": "player",
+      "created_at": 1777164035.216302,
+      "theme": "blood",
+      "counters": {
+        "soul_switches": 0,
+        "dice_rolls": 0,
+        "notes_posted": 0
+      }
+    },
+    {
+      "id": "d0ce75ed-1b11-46c7-bd84-01c88000fd2b",
+      "name": "Zytsuno",
+      "role": "master",
+      "created_at": 1777164053.2789383,
+      "theme": "frost",
+      "counters": {
+        "soul_switches": 20,
+        "dice_rolls": 102,
+        "notes_posted": 0
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "7157ba43-fbc1-49f0-8a50-5c254a69c718",
+      "name": "Gerald R. Becker",
+      "alias": "???",
+      "classe": "A definir",
+      "subclasse": "—",
+      "nivel": 1,
+      "nex": 90,
+      "vinculo": "—",
+      "idade": "—",
+      "nacionalidade": "—",
+      "sexo": "—",
+      "tamanho": "—",
+      "peso": "—",
+      "ocupacao": "Agente da Ordem",
+      "transcendencia": "—",
+      "personalidade": "",
+      "historia": "",
+      "player_name": "Gerald R. Becker",
+      "color": "#8b0000",
+      "photo": "/static/uploads/char_7157ba43-fbc1-49f0-8a50-5c254a69c718.png",
+      "status": {
+        "danoFisico": "1d6",
+        "defesa": "10",
+        "deslocamento": "9m",
+        "pe": 50,
+        "peMax": 50,
+        "pr": "",
+        "pv": 100,
+        "pvMax": 100,
+        "san": 100,
+        "sanMax": 100
+      },
+      "atributos": {
+        "agilidade": 10,
+        "forca": 10,
+        "intelectualidade": 10,
+        "presenca": 10,
+        "tecnica": 10,
+        "vigor": 10
+      },
+      "pericias": [],
+      "habilidades": [],
+      "inventario": [
+        {
+          "name": "Cigarro",
+          "desc": "",
+          "pv_heal": 0,
+          "pe_heal": 0,
+          "san_heal": 0,
+          "infinite_uses": true,
+          "max_uses": 1
+        }
+      ],
+      "created_at": 1777164058.7608714,
+      "variants": [
+        {
+          "id": "de5aff66-4b76-4b3e-8da9-4b213ccc735a",
+          "name": "Raven R. Becker",
+          "alias": "O Duque",
+          "color": "#340038",
+          "classe": "A definir",
+          "subclasse": "—",
+          "nivel": 1,
+          "nex": 90,
+          "vinculo": "—",
+          "idade": "—",
+          "nacionalidade": "—",
+          "sexo": "—",
+          "tamanho": "—",
+          "peso": "—",
+          "ocupacao": "Agente da Ordem",
+          "transcendencia": "—",
+          "personalidade": "",
+          "historia": "",
+          "status": {
+            "danoFisico": "1d6",
+            "defesa": "10",
+            "deslocamento": "9m",
+            "pe": 50,
+            "peMax": 50,
+            "pr": "",
+            "pv": 100,
+            "pvMax": 100,
+            "san": 100,
+            "sanMax": 100
+          },
+          "atributos": {
+            "agilidade": 10,
+            "forca": 10,
+            "intelectualidade": 10,
+            "presenca": 10,
+            "tecnica": 10,
+            "vigor": 10
+          },
+          "pericias": [],
+          "habilidades": [],
+          "inventario": [],
+          "photo": ""
+        }
+      ],
+      "active_variant": "main",
+      "dead": false,
+      "death_date": null,
+      "awarded_achievements": []
+    }
+  ],
+  "sessions": [],
+  "dice_log": [
+    {
+      "id": "d699d8ab-ba07-4807-bdb4-995d7b3ff9e6",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 20,
+      "mod": 500,
+      "rolls": [
+        3,
+        9,
+        9,
+        6,
+        17,
+        7,
+        8,
+        17,
+        17,
+        12,
+        4,
+        13,
+        1,
+        18,
+        2,
+        2,
+        7,
+        19,
+        4,
+        2
+      ],
+      "total": 677,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "22:10",
+      "timestamp": 1777252245.7600567
+    },
+    {
+      "id": "5b5da275-3c7f-4c7e-bbd9-971583b1ebc4",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 20,
+      "mod": 500,
+      "rolls": [
+        18,
+        14,
+        19,
+        14,
+        17,
+        19,
+        12,
+        13,
+        16,
+        2,
+        3,
+        8,
+        8,
+        18,
+        7,
+        18,
+        3,
+        20,
+        4,
+        17
+      ],
+      "total": 750,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "22:10",
+      "timestamp": 1777252232.1587539
+    },
+    {
+      "id": "6000faf5-6418-4cc6-b6bc-99f0a7779813",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 20,
+      "mod": 0,
+      "rolls": [
+        10,
+        1,
+        9,
+        13,
+        13,
+        2,
+        9,
+        3,
+        20,
+        12,
+        13,
+        13,
+        13,
+        14,
+        10,
+        8,
+        16,
+        4,
+        12,
+        15
+      ],
+      "total": 210,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "22:10",
+      "timestamp": 1777252222.043662
+    },
+    {
+      "id": "0f6b83c9-5a1c-4bd3-842d-34e9ab1ec71c",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        14
+      ],
+      "total": 14,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "22:10",
+      "timestamp": 1777252217.7737634
+    },
+    {
+      "id": "b6d42060-a754-4116-a322-a80d47189d9e",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        19
+      ],
+      "total": 19,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "22:10",
+      "timestamp": 1777252215.967099
+    },
+    {
+      "id": "539f911b-90a9-4936-b034-1c7cb25b1702",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        15
+      ],
+      "total": 15,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "22:10",
+      "timestamp": 1777252213.8288295
+    },
+    {
+      "id": "d3856d58-2f2f-4b99-91e4-da3911d3233c",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        4
+      ],
+      "total": 4,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "22:10",
+      "timestamp": 1777252212.123103
+    },
+    {
+      "id": "c16d1f4a-8305-45c2-a156-6d62b7a0bc79",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        8
+      ],
+      "total": 8,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "22:10",
+      "timestamp": 1777252210.4196389
+    },
+    {
+      "id": "98566022-ff14-47c7-9830-ee73828f30e3",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        3
+      ],
+      "total": 3,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "22:10",
+      "timestamp": 1777252208.300257
+    },
+    {
+      "id": "e92ac29c-7848-4ad3-9345-aeab30aa1647",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        20
+      ],
+      "total": 20,
+      "is_crit": true,
+      "is_fumble": false,
+      "label": "Teste",
+      "time": "21:52",
+      "timestamp": 1777251172.1282246
+    },
+    {
+      "id": "fb9840f0-70cf-4ea9-a560-b9fa00975beb",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        9
+      ],
+      "total": 9,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "Teste",
+      "time": "21:52",
+      "timestamp": 1777251170.2526064
+    },
+    {
+      "id": "e49ec614-48e5-40bf-aee7-742b481d018b",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        11
+      ],
+      "total": 11,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "Teste",
+      "time": "21:52",
+      "timestamp": 1777251168.5590377
+    },
+    {
+      "id": "3b999848-974a-4d28-978c-a11744e0ed61",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        20
+      ],
+      "total": 20,
+      "is_crit": true,
+      "is_fumble": false,
+      "label": "Teste",
+      "time": "21:52",
+      "timestamp": 1777251167.0647902
+    },
+    {
+      "id": "d0c0d9a9-ff5b-4bce-ae0f-0facbf860fd2",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        9
+      ],
+      "total": 9,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "Teste",
+      "time": "21:52",
+      "timestamp": 1777251165.277134
+    },
+    {
+      "id": "0d0d9d85-5e02-44bb-880e-787dcd6fcb68",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        10
+      ],
+      "total": 10,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "Teste",
+      "time": "21:52",
+      "timestamp": 1777251163.6785529
+    },
+    {
+      "id": "6e4e1ba8-5928-462d-9354-b63aab431603",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        13
+      ],
+      "total": 13,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "Teste",
+      "time": "21:52",
+      "timestamp": 1777251162.0655785
+    },
+    {
+      "id": "18afea7c-0073-4ebf-ba8b-e4a38a4275e2",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        12
+      ],
+      "total": 12,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "Teste",
+      "time": "21:52",
+      "timestamp": 1777251160.4914749
+    },
+    {
+      "id": "db3a5388-f2f2-454b-a41a-0d4ee05cf46b",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        17
+      ],
+      "total": 17,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "Teste",
+      "time": "21:52",
+      "timestamp": 1777251159.0029087
+    },
+    {
+      "id": "a7b8dbc6-0682-4b5c-b3a7-eeeb81334932",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        11
+      ],
+      "total": 11,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "Teste",
+      "time": "21:52",
+      "timestamp": 1777251157.4141326
+    },
+    {
+      "id": "cb7bb88c-a2d8-47fd-abc7-1a2559123fed",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        19
+      ],
+      "total": 19,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:52",
+      "timestamp": 1777251154.0219119
+    },
+    {
+      "id": "24cbc37d-4d54-4bee-b0dd-7372ebd148be",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        16
+      ],
+      "total": 16,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:52",
+      "timestamp": 1777251152.337554
+    },
+    {
+      "id": "41ba45f2-94a4-4c08-b28a-68614da204f1",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        3
+      ],
+      "total": 3,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:52",
+      "timestamp": 1777251150.7741172
+    },
+    {
+      "id": "d86fab46-9a6a-4dfb-9286-d5b2808071bc",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        6
+      ],
+      "total": 6,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:52",
+      "timestamp": 1777251149.4100747
+    },
+    {
+      "id": "b599525a-d8c6-4994-b69b-74a8a9044b90",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        16
+      ],
+      "total": 16,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:52",
+      "timestamp": 1777251147.9704738
+    },
+    {
+      "id": "f213185b-62a1-4dc9-9f28-54ce7c7d3390",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        16
+      ],
+      "total": 16,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:52",
+      "timestamp": 1777251146.5226038
+    },
+    {
+      "id": "e5aeb4d9-d31a-4feb-8900-2772eee5403a",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        17
+      ],
+      "total": 17,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251099.0763679
+    },
+    {
+      "id": "186df889-02fe-48ab-917d-822efec1712f",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        11
+      ],
+      "total": 11,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251097.8145347
+    },
+    {
+      "id": "710f4afc-523b-4e84-9440-b298775ade69",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        5
+      ],
+      "total": 5,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251096.5065763
+    },
+    {
+      "id": "f4f11d5c-6eab-4c51-a28e-f5a5ee3b7180",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        3
+      ],
+      "total": 3,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251095.1184719
+    },
+    {
+      "id": "d0bdeea5-7b7f-4210-b86f-878b5f6baa87",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        3
+      ],
+      "total": 3,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251093.7251682
+    },
+    {
+      "id": "3172448c-abad-423a-a3b3-86fea2b299e8",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        9
+      ],
+      "total": 9,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251092.093241
+    },
+    {
+      "id": "5cf24329-96e7-4235-97cd-67b7ff3c880d",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        17
+      ],
+      "total": 17,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251077.9026985
+    },
+    {
+      "id": "fdffd8ed-e047-4ada-92cc-e7b60339282f",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        7
+      ],
+      "total": 7,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251075.9099958
+    },
+    {
+      "id": "c580cd2c-99a3-46fd-9a3b-fc231934e6f2",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        13
+      ],
+      "total": 13,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251073.9864585
+    },
+    {
+      "id": "36f6e9bb-b174-4b1a-b440-ab1d5254c15e",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        8
+      ],
+      "total": 8,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251072.26341
+    },
+    {
+      "id": "5005bdf1-a5d2-4bc1-a104-3bef94945b6b",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        12
+      ],
+      "total": 12,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251070.5504107
+    },
+    {
+      "id": "8dfd864c-3856-4cb0-95c3-974e629dde60",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        10
+      ],
+      "total": 10,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251068.867577
+    },
+    {
+      "id": "6b39feef-7428-4a72-adbe-cfb7bb9a0797",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        13
+      ],
+      "total": 13,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251067.2152684
+    },
+    {
+      "id": "cbe54814-4a58-42be-ade6-5e204a932840",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        19
+      ],
+      "total": 19,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251063.9809682
+    },
+    {
+      "id": "41f1d201-7551-482a-80de-2c6a9a0a4978",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        15
+      ],
+      "total": 15,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:51",
+      "timestamp": 1777251062.3011026
+    },
+    {
+      "id": "4731b384-042f-4f73-8fd4-99bfb12a409a",
+      "player": "Zytsuno",
+      "sides": 4,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        4
+      ],
+      "total": 4,
+      "is_crit": true,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:50",
+      "timestamp": 1777251058.9933167
+    },
+    {
+      "id": "2f260c5e-02d4-48bb-8021-a24f4bc6bdcb",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        4
+      ],
+      "total": 4,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:50",
+      "timestamp": 1777251055.7717829
+    },
+    {
+      "id": "5b84fc33-bedb-4e79-96cf-6798d372d9ff",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        13
+      ],
+      "total": 13,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:50",
+      "timestamp": 1777251054.0260127
+    },
+    {
+      "id": "ce5fae32-ed00-4e00-9938-a1856ceba549",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        3
+      ],
+      "total": 3,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:50",
+      "timestamp": 1777251052.5944676
+    },
+    {
+      "id": "905b233d-4a5a-49f5-92a8-668a7a5cefcf",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        14
+      ],
+      "total": 14,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:50",
+      "timestamp": 1777251014.1815565
+    },
+    {
+      "id": "33b4a1ba-0f15-4481-ac3e-044bfb67057f",
+      "player": "Gerald R. Becker",
+      "sides": 6,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        4
+      ],
+      "total": 4,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "16:47",
+      "timestamp": 1777232847.0514839
+    },
+    {
+      "id": "48a36a53-2c27-4fe1-bed6-a521ec73db08",
+      "player": "Gerald R. Becker",
+      "sides": 4,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        3
+      ],
+      "total": 3,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "16:47",
+      "timestamp": 1777232842.1523104
+    },
+    {
+      "id": "00af7f55-f3ca-4c49-8a23-e3fd132ee513",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        12
+      ],
+      "total": 12,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:45",
+      "timestamp": 1777164348.7202685
+    },
+    {
+      "id": "e2f405e9-22bd-44bd-b49f-54e9916d7c35",
+      "player": "Zytsuno",
+      "sides": 20,
+      "count": 1,
+      "mod": 0,
+      "rolls": [
+        2
+      ],
+      "total": 2,
+      "is_crit": false,
+      "is_fumble": false,
+      "label": "",
+      "time": "21:45",
+      "timestamp": 1777164346.9122174
+    }
+  ],
+  "lore": "Num mundo permeado por brechas na Membrana, uma tensão invisível paira, alimentada pelos sentimentos sombrios que enfraquece a barreira entre realidade e plano paranormal. deuses, com domínio sobre elementos primordiais, tramam expandir impérios, moldando o destino humano. O \"PARADOXO CAÓTICO\", último bastião contra a invasão paranormal, enfrenta a missão árdua de erradicar criaturas infiltradas.\n\nIntrigas nos corredores da ordem surgem, membros questionam sua própria natureza. Enquanto a sociedade humana ignora a ameaça paranormal, dilemas éticos sobre o extermínio de criaturas se desenrolam.\n\ndeuses observam o \"PARADOXO CAÓTICO\", buscando manipular a ordem. Batalhas no plano terreno e paranormal testam alianças e traições, desafiando a resistência do grupo.\n\nCom a Membrana enfraquecendo, os limites entre bem e mal se tornam tênues. A saga explora complexidades morais e sacrifícios para preservar a ordem.\n\nUma linhagem especial, os \"semideuses\", herda potencialidades sobre-humanas ligadas aos deuses progenitores. Sua verdadeira natureza é desbloqueada ao alcançar objetivos específicos do deus ao qual estão vinculados.\n\nA dualidade entre herança divina e interação com o paranormal adiciona complexidade. Semideuses, catalisadores de mudanças, enfrentam desafios épicos e questionam o propósito de sua existência.\n\nSemideuses podem ser aliados ou ameaças, dependendo das intenções de seus deuses progenitores. O \"PARADOXO CAÓTICO\" depende deles, apesar da possibilidade de traição.\n\nA verdade sobre os motivos dos semideuses permanece um mistério, gerando tensão e questionamentos éticos. A linha tênue entre herói e ameaça se torna central.\n\nO \"PARADOXO CAÓTICO\" enfrenta dilemas éticos, alianças instáveis e a constante ameaça paranormal. A organização torna-se guardiã das fronteiras entre os mundos, moldando o destino humano em meio à turbulência paranormal. O futuro, nas mãos do \"PARADOXO CAÓTICO\", é incerto, onde a salvação e perdição se entrelaçam entre o conhecido e o paranormal.",
+  "notes": [],
+  "logs": [
+    {
+      "id": "2a93528e-0ee6-45b1-9e98-cb19b7a6c078",
+      "player": "Zytsuno",
+      "role": "master",
+      "action": "Rolou 20d20+500",
+      "target": "",
+      "details": "Resultado: 677 (rolls: [3, 9, 9, 6, 17, 7, 8, 17, 17, 12, 4, 13, 1, 18, 2, 2, 7, 19, 4, 2])",
+      "time": "22:10",
+      "date": "26/04",
+      "timestamp": 1777252245.7937183
+    },
+    {
+      "id": "625f0833-5e1a-4579-9240-f9df22abd460",
+      "player": "Zytsuno",
+      "role": "master",
+      "action": "Rolou 20d20+500",
+      "target": "",
+      "details": "Resultado: 750 (rolls: [18, 14, 19, 14, 17, 19, 12, 13, 16, 2, 3, 8, 8, 18, 7, 18, 3, 20, 4, 17])",
+      "time": "22:10",
+      "date": "26/04",
+      "timestamp": 1777252232.1803524
+    },
+    {
+      "id": "3f2f8374-c8dc-408b-8b54-bcd4a3a9eb1f",
+      "player": "Zytsuno",
+      "role": "master",
+      "action": "Rolou 20d20",
+      "target": "",
+      "details": "Resultado: 210 (rolls: [10, 1, 9, 13, 13, 2, 9, 3, 20, 12, 13, 13, 13, 14, 10, 8, 16, 4, 12, 15])",
+      "time": "22:10",
+      "date": "26/04",
+      "timestamp": 1777252222.0639484
+    },
+    {
+      "id": "c5308b81-0fa9-474b-b2c8-a4ff002abca7",
+      "player": "Zytsuno",
+      "role": "master",
+      "action": "Rolou 1d20",
+      "target": "",
+      "details": "Resultado: 14 (rolls: [14])",
+      "time": "22:10",
+      "date": "26/04",
+      "timestamp": 1777252217.791071
+    },
+    {
+      "id": "83eae869-7d24-445e-a49f-a8b94374690f",
+      "player": "Zytsuno",
+      "role": "master",
+      "action": "Rolou 1d20",
+      "target": "",
+      "details": "Resultado: 19 (rolls: [19])",
+      "time": "22:10",
+      "date": "26/04",
+      "timestamp": 1777252215.9881887
+    },
+    {
+      "id": "37132929-903f-4dda-8300-031b2eb0eaad",
+      "player": "Zytsuno",
+      "role": "master",
+      "action": "Rolou 1d20",
+      "target": "",
+      "details": "Resultado: 15 (rolls: [15])",
+      "time": "22:10",
+      "date": "26/04",
+      "timestamp": 1777252213.84938
+    },
+    {
+      "id": "93047218-c25b-4816-866c-1d1af6286ee5",
+      "player": "Zytsuno",
+      "role": "master",
+      "action": "Rolou 1d20",
+      "target": "",
+      "details": "Resultado: 4 (rolls: [4])",
+      "time": "22:10",
+      "date": "26/04",
+      "timestamp": 1777252212.145653
+    },
+    {
+      "id": "5a368a8b-9d19-4dd7-9d56-9dd3d2152ba1",
+      "player": "Zytsuno",
+      "role": "master",
+      "action": "Rolou 1d20",
+      "target": "",
+      "details": "Resultado: 8 (rolls: [8])",
+      "time": "22:10",
+      "date": "26/04",
+      "timestamp": 1777252210.4441953
+    },
+    {
+      "id": "cf58fce6-baf1-4ca6-8015-276176ff034e",
+      "player": "Zytsuno",
+      "role": "master",
+      "action": "Rolou 1d20",
+      "target": "",
+      "details": "Resultado: 3 (rolls: [3])",
+      "time": "22:10",
+      "date": "26/04",
+      "timestamp": 1777252208.3195922
+    },
+    {
+      "id": "a1a29c7f-1f50-456a-8ce1-ba40df380aae",
+      "player": "Zytsuno",
+      "role": "master",
+      "action": "Editou ficha: Gerald R. Becker",
+      "target": "Gerald R. Becker",
+      "details": "inventario",
+      "time": "22:09",
+      "date": "26/04",
+      "timestamp": 1777252163.946468
+    },
+    {
+      "id": "9ca29f9e-db14-4f45-ae02-aa2c6af2fa89",
+      "player": "Zytsuno",
+      "role": "master",
+      "action": "Trocou de alma → Gerald R. Becker",
+      "target": "Gerald R. Becker",
+      "details": "",
+      "time": "22:08",
+      "date": "26/04",
+      "timestamp": 1777252129.0615795
+    }
+  ],
+  "gallery": [],
+  "notifications": [
+    {
+      "id": "5191ff50-2655-4619-a83c-1418be533501",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 20d20+500 = 677",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "22:10",
+      "timestamp": 1777252245.8178427
+    },
+    {
+      "id": "5b2f3cdd-aa96-4181-a438-e72c6385776f",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 20d20+500 = 750",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "22:10",
+      "timestamp": 1777252232.1981149
+    },
+    {
+      "id": "8a2857c6-ab82-451b-bfb9-bad2b30fc42d",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 20d20 = 210",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "22:10",
+      "timestamp": 1777252222.0855606
+    },
+    {
+      "id": "2b968be1-faad-49b5-8260-28eabd0f59b2",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 14",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "22:10",
+      "timestamp": 1777252217.8080165
+    },
+    {
+      "id": "af8a1b52-58e1-4968-bebf-1f6650c8f39c",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 19",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "22:10",
+      "timestamp": 1777252216.0048285
+    },
+    {
+      "id": "513af382-afa5-441e-9451-c1efb13838fa",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 15",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "22:10",
+      "timestamp": 1777252213.8657227
+    },
+    {
+      "id": "b31af422-adf6-4cd7-a30c-13915f1bc98e",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 4",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "22:10",
+      "timestamp": 1777252212.1632586
+    },
+    {
+      "id": "a63c5a0e-31b7-4453-b88f-6760fa7859f6",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 8",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "22:10",
+      "timestamp": 1777252210.4629202
+    },
+    {
+      "id": "02ea1d20-4645-45a4-a113-a21fc0cfda75",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 3",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "22:10",
+      "timestamp": 1777252208.3370163
+    },
+    {
+      "id": "5d1a7dd1-a9ad-4f7a-8b20-65804b08cf52",
+      "kind": "edit",
+      "text": "Zytsuno editou Gerald R. Becker",
+      "target": "Gerald R. Becker",
+      "actor": "Zytsuno",
+      "time": "22:09",
+      "timestamp": 1777252163.9595332
+    },
+    {
+      "id": "456bce46-7e32-49b2-8d55-75f3ed6abd7b",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Gerald R. Becker'",
+      "target": "Gerald R. Becker",
+      "actor": "Zytsuno",
+      "time": "22:08",
+      "timestamp": 1777252129.0738025
+    },
+    {
+      "id": "7cfcdc7a-3b70-463f-be4d-93c3594788f2",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Raven R. Becker'",
+      "target": "Raven R. Becker",
+      "actor": "Zytsuno",
+      "time": "22:07",
+      "timestamp": 1777252075.7352698
+    },
+    {
+      "id": "34706847-0bc5-4bdb-bd44-89239c6dc02b",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Gerald R. Becker'",
+      "target": "Gerald R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:55",
+      "timestamp": 1777251316.7775197
+    },
+    {
+      "id": "ce9ed2f0-3023-4895-9a69-635975f32d29",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Raven R. Becker'",
+      "target": "Raven R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:55",
+      "timestamp": 1777251311.4886997
+    },
+    {
+      "id": "d67ee61a-8fba-4224-843b-1ccc569dde9f",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Gerald R. Becker'",
+      "target": "Gerald R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:54",
+      "timestamp": 1777251299.4758363
+    },
+    {
+      "id": "fe181c93-9dad-4d8f-9018-f13dda5b3c9b",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Raven R. Becker'",
+      "target": "Raven R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:54",
+      "timestamp": 1777251296.5912673
+    },
+    {
+      "id": "5b5459fb-ed21-469e-8666-be046f026d59",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Gerald R. Becker'",
+      "target": "Gerald R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:54",
+      "timestamp": 1777251282.9583502
+    },
+    {
+      "id": "405c089b-563d-40e9-9884-ff8f75154114",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Raven R. Becker'",
+      "target": "Raven R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:54",
+      "timestamp": 1777251277.0009253
+    },
+    {
+      "id": "7235cb47-2108-4307-8363-fefa00fa4377",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 20 ✦ CRÍTICO!",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251172.1726875
+    },
+    {
+      "id": "f885db24-e611-4a01-b06b-272a3015d6fd",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 9",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251170.304361
+    },
+    {
+      "id": "f354467b-207a-4567-ba7d-f25a80798475",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 11",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251168.5832043
+    },
+    {
+      "id": "03613c4e-e74f-4504-81b6-2b9ad961b3b3",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 20 ✦ CRÍTICO!",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251167.1023588
+    },
+    {
+      "id": "e956ded6-6338-47c1-99b3-4dc540b07d55",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 9",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251165.3165846
+    },
+    {
+      "id": "b65f6948-04e3-42d4-a190-405bed6d1990",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 10",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251163.7178462
+    },
+    {
+      "id": "7b03c8a0-44d0-4836-be50-a18f560aaad2",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 13",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251162.1047463
+    },
+    {
+      "id": "1e52382b-1515-4fee-bfe4-9d3403bc83d9",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 12",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251160.533153
+    },
+    {
+      "id": "19d395c2-a616-42d8-926f-1c823a40d994",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 17",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251159.0424736
+    },
+    {
+      "id": "430d887a-36fa-4a67-824d-e0d011a6b7bf",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 11",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251157.4499567
+    },
+    {
+      "id": "d002749d-f3ba-4eb0-aa23-fbfd0b9cf52c",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 19",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251154.0471559
+    },
+    {
+      "id": "b01caeb5-0cc7-4099-9314-9c1e3bd8ebb1",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 16",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251152.3741925
+    },
+    {
+      "id": "a2984ff6-660d-466e-bfec-74fdb233605f",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 3",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251150.8053145
+    },
+    {
+      "id": "b30b0618-bbe4-4d53-94bb-a95b4b44ee2d",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 6",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251149.4443305
+    },
+    {
+      "id": "eccdd205-d4df-41e3-952c-24de461cb267",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 16",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251147.999088
+    },
+    {
+      "id": "8e4a0755-2c32-41d1-ba67-538db6f5af93",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 16",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:52",
+      "timestamp": 1777251146.5655873
+    },
+    {
+      "id": "93cf20ee-ef2d-45c0-beba-4f8e49ddd758",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 17",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251099.116767
+    },
+    {
+      "id": "a6d0d7aa-fa63-400e-863e-413ce6f64961",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 11",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251097.851622
+    },
+    {
+      "id": "3b8092be-33f5-487c-b1fc-64ec8e487f2b",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 5",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251096.5375319
+    },
+    {
+      "id": "bc8478c7-4b11-430c-a21e-2562dc0fdef8",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 3",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251095.1550794
+    },
+    {
+      "id": "cfca73a4-a376-4f74-8747-3b3b936f5a3a",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 3",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251093.7561543
+    },
+    {
+      "id": "92ee24ba-71a1-420b-9d7c-68079b3efe05",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 9",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251092.12911
+    },
+    {
+      "id": "ca54584d-09ce-4000-b7ab-70e0f968b68a",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 17",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251077.9390173
+    },
+    {
+      "id": "d03c1f49-9462-45c9-91b4-d3b5c4ffa8ff",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 7",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251075.9446673
+    },
+    {
+      "id": "6d49d443-5899-4798-8a49-cffde707e023",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 13",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251074.019343
+    },
+    {
+      "id": "34f010a0-e196-4006-a690-59bddae04b0c",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 8",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251072.292715
+    },
+    {
+      "id": "57c156ef-213b-4d1d-8920-24946cbf790c",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 12",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251070.5848453
+    },
+    {
+      "id": "81cb0604-6e3d-4dec-bc5b-fab40ae3736b",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 10",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251068.9057984
+    },
+    {
+      "id": "024a3a0f-af50-42fd-82b0-6bf8b1e7dcea",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 13",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251067.2529628
+    },
+    {
+      "id": "06fbf88a-bc9e-411b-8fd6-553e5dbfe435",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 19",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251064.0106635
+    },
+    {
+      "id": "186a5c6d-ec78-4791-bf2e-c097afdb31fd",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 15",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:51",
+      "timestamp": 1777251062.3320823
+    },
+    {
+      "id": "9cdcf794-713e-4fc9-b2e8-fff3ed320fbc",
+      "kind": "achievement",
+      "text": "✦ Zytsuno desbloqueou: Crítico Inevitável",
+      "target": "Crítico Inevitável",
+      "actor": "Zytsuno",
+      "time": "21:50",
+      "timestamp": 1777251059.0951586
+    },
+    {
+      "id": "cc3e594e-d788-46e3-854f-420b6c471b29",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d4 = 4 ✦ CRÍTICO!",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:50",
+      "timestamp": 1777251059.034618
+    },
+    {
+      "id": "a23afe7b-e0f7-4b1f-ae2b-96ee57e232ab",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 4",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:50",
+      "timestamp": 1777251055.809584
+    },
+    {
+      "id": "bb70bc87-9090-4a47-a96e-bd8bfc162fef",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 13",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:50",
+      "timestamp": 1777251054.05995
+    },
+    {
+      "id": "325485de-9530-43fd-b3e0-527ec93cbfcd",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 3",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:50",
+      "timestamp": 1777251052.6323283
+    },
+    {
+      "id": "fce95660-d589-40b7-822d-94cbcefa3261",
+      "kind": "dice",
+      "text": "🎲 Zytsuno rolou 1d20 = 14",
+      "target": "",
+      "actor": "Zytsuno",
+      "time": "21:50",
+      "timestamp": 1777251014.2232995
+    },
+    {
+      "id": "38438eee-96ce-472f-b722-349c5d85abb7",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Gerald R. Becker'",
+      "target": "Gerald R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:44",
+      "timestamp": 1777250688.7909625
+    },
+    {
+      "id": "e21ce66d-d307-4beb-b084-b8c4f0f23fee",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Raven R. Becker'",
+      "target": "Raven R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:44",
+      "timestamp": 1777250653.673027
+    },
+    {
+      "id": "919f1082-1223-4b3c-b84c-58a0858708be",
+      "kind": "achievement",
+      "text": "⚝ Zytsuno desbloqueou: Almas Trocadas",
+      "target": "Almas Trocadas",
+      "actor": "Zytsuno",
+      "time": "21:44",
+      "timestamp": 1777250646.0382433
+    },
+    {
+      "id": "72680772-2664-4bda-abf2-27601e362b32",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Raven R. Becker'",
+      "target": "Raven R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:44",
+      "timestamp": 1777250645.9947097
+    },
+    {
+      "id": "ddb6b955-8a6a-44fa-b22d-a91b2132b222",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Raven R. Becker'",
+      "target": "Raven R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:44",
+      "timestamp": 1777250642.6922367
+    },
+    {
+      "id": "6b170601-7058-4404-82b0-52d0cc9ab436",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Gerald R. Becker'",
+      "target": "Gerald R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:44",
+      "timestamp": 1777250640.1124487
+    },
+    {
+      "id": "982bdbbf-236d-420d-aa3f-5b7bfaa6ec57",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Raven R. Becker'",
+      "target": "Raven R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:43",
+      "timestamp": 1777250637.6595109
+    },
+    {
+      "id": "9a5d1b56-a27a-4954-8b33-e3e210cf9dbc",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Raven R. Becker'",
+      "target": "Raven R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:43",
+      "timestamp": 1777250634.8660889
+    },
+    {
+      "id": "177cc239-1e58-4726-bf27-448265b79e76",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Gerald R. Becker'",
+      "target": "Gerald R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:43",
+      "timestamp": 1777250632.1790447
+    },
+    {
+      "id": "f842dfbd-869e-4d1b-9738-593f82267238",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Raven R. Becker'",
+      "target": "Raven R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:43",
+      "timestamp": 1777250629.7605054
+    },
+    {
+      "id": "5ee1ef57-d9a0-4ba2-a679-a50ce65a8642",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Gerald R. Becker'",
+      "target": "Gerald R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:43",
+      "timestamp": 1777250626.5481908
+    },
+    {
+      "id": "c1d445ac-536a-40b1-8c5f-b1bd8c4e75c9",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Raven R. Becker'",
+      "target": "Raven R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:43",
+      "timestamp": 1777250615.9048827
+    },
+    {
+      "id": "9e4e39d2-7319-406e-9f6e-f9b0c7f39ac6",
+      "kind": "soul",
+      "text": "Zytsuno trocou para a alma 'Raven R. Becker'",
+      "target": "Raven R. Becker",
+      "actor": "Zytsuno",
+      "time": "21:43",
+      "timestamp": 1777250613.3944566
+    },
+    {
+      "id": "0fac6f89-cd59-43e6-9713-50a5de14d0a0",
+      "kind": "achievement",
+      "text": "👁 Gerald R. Becker desbloqueou: Coletor de Almas",
+      "target": "Coletor de Almas",
+      "actor": "Gerald R. Becker",
+      "time": "21:43",
+      "timestamp": 1777250609.967906
+    }
+  ],
+  "stats": {
+    "total_dice_rolls": 102,
+    "total_crits": 3,
+    "total_fumbles": 0,
+    "sessions_total": 0,
+    "creatures_defeated": 0,
+    "characters_fallen": 1,
+    "soul_switches": 20
+  },
+  "custom_achievements": []
+}
